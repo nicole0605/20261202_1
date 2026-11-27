@@ -1,0 +1,17 @@
+<!DOCTYPE html> <!-- 指定使用 HTML5 文件格式 -->
+<html lang="zh-Hant"> <!-- 設定頁面語言為繁體中文 -->
+  <head> <!-- 開始頁面中繼資料區 -->
+    <meta charset="utf-8" /> <!-- 使用 UTF-8 編碼支援繁體中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- 配合裝置寬度顯示頁面 -->
+    <meta name="theme-color" content="#d7eff2" /> <!-- 設定瀏覽器介面主題色 -->
+    <title>浮島漫遊｜立體景觀</title> <!-- 設定瀏覽器分頁標題 -->
+    <link rel="stylesheet" href="style.css" /> <!-- 載入場景與介面樣式 -->
+    <script src="libraries/p5.min.js"></script> <!-- 載入 p5.js 作為介面與操作工具 -->
+    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script> <!-- 透過 importmap 載入指定版本的 three.js -->
+    <!-- 上一行的匯入對應表固定使用 three.js 0.160.0 -->
+  </head> <!-- 結束頁面中繼資料區 -->
+  <body> <!-- 開始頁面內容 -->
+    <main id="app" aria-label="浮島景觀互動場景"></main> <!-- 提供 3D 場景與介面的掛載位置 -->
+    <script type="module" src="sketch.js"></script> <!-- 載入 three.js 場景與 p5.js 操作程式 -->
+  </body> <!-- 結束頁面內容 -->
+</html> <!-- 結束 HTML 文件 -->

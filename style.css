@@ -1,0 +1,37 @@
+* { box-sizing: border-box; } /* 讓尺寸計算包含邊框與內距 */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; } /* 讓場景鋪滿視窗並停用捲動 */
+body { background: #d7eff2; color: #233b42; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; } /* 設定清爽水色底與繁體中文字型 */
+#app { position: fixed; inset: 0; overflow: hidden; } /* 建立全螢幕場景容器 */
+#app canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; } /* 將 three.js 與 p5 畫布疊合顯示 */
+#app canvas.three-canvas { z-index: 1; cursor: grab; touch-action: none; } /* 讓 3D 畫布位於資訊層下方並支援觸控拖曳 */
+#app canvas.three-canvas:active { cursor: grabbing; } /* 拖曳時顯示抓取中的游標 */
+#app canvas.p5Canvas { z-index: 2; pointer-events: none; } /* 讓 p5 畫布顯示資訊但不阻擋 Three.js 場景 */
+.hud-panel { position: absolute; z-index: 3; top: 24px; right: 24px; width: 220px; padding: 14px; border: 1px solid rgba(255,255,255,.82); border-radius: 16px; background: rgba(250,255,255,.84); box-shadow: 0 12px 34px rgba(48,88,96,.14); backdrop-filter: blur(12px); } /* 建立尺寸精簡的浮動玻璃質感操作面板 */
+.hud-label { margin: 0 0 8px; color: #668087; font-size: 10px; font-weight: 700; letter-spacing: .14em; } /* 設定精簡介面小標題 */
+.hud-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 8px 0; } /* 緊湊排列操作控制元件 */
+.hud-row span { color: #49666c; font-size: 11px; } /* 設定清楚易讀的控制項說明文字 */
+.hud-button { min-height: 32px; padding: 0 10px; border: 1px solid #d5e5e5; border-radius: 9px; background: #fff; color: #35565d; font: inherit; font-size: 11px; cursor: pointer; transition: background .2s, transform .2s; } /* 設定精簡易讀的按鈕 */
+.hud-button:hover { transform: translateY(-1px); background: #edf8f7; } /* 提供滑鼠懸停回饋 */
+.hud-button:focus-visible, .hud-slider:focus-visible { outline: 2px solid #3c9b91; outline-offset: 3px; } /* 提供鍵盤操作焦點提示 */
+.hud-button.primary { border-color: #3b8c83; background: #3b8c83; color: #fff; } /* 強調主要操作按鈕 */
+.hud-slider { width: 96px; accent-color: #3b8c83; cursor: pointer; } /* 縮短縮放滑桿以節省面板空間 */
+.hud-actions { display: flex; gap: 8px; } /* 並排顯示旋轉按鈕 */
+.hud-note { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid #e3eded; color: #789095; font-size: 10px; line-height: 1.55; } /* 以較緊湊的提示文字節省面板高度 */
+@media (max-width: 600px) { .hud-panel { top: 14px; right: 14px; width: 190px; padding: 11px; } .hud-note { font-size: 9px; } } /* 在窄螢幕進一步縮小控制面板 */
+.setup-overlay { position: absolute; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(37, 69, 75, .32); backdrop-filter: blur(7px); pointer-events: auto; } /* 在進入場景前顯示可操作的全螢幕角色設定層 */
+.setup-card { width: min(440px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; padding: 26px; border: 1px solid rgba(255,255,255,.9); border-radius: 24px; background: rgba(250,255,255,.96); box-shadow: 0 24px 70px rgba(32,66,73,.24); } /* 建立置中的玻璃質感角色設定卡片 */
+.setup-title { margin: 0; color: #315a60; font-size: 22px; } /* 設定角色設定視窗的主標題 */
+.setup-intro { margin: 8px 0 20px; color: #718b8f; font-size: 13px; } /* 設定角色設定說明文字 */
+.setup-field { min-width: 0; margin: 0 0 14px; } /* 統一姓名與造型欄位的間距 */
+.setup-label { margin: 0 0 7px; color: #527176; font-size: 12px; font-weight: 700; } /* 強化每個角色自訂欄位的標籤 */
+.setup-input { width: 100%; height: 40px; padding: 0 12px; border: 1px solid #d5e5e5; border-radius: 10px; background: #fff; color: #304d52; font: inherit; font-size: 14px; } /* 設定易於輸入姓名的文字欄位 */
+.setup-input:focus, .setup-color:focus-visible { outline: 2px solid #4b9d91; outline-offset: 2px; } /* 為姓名及顏色控制提供清楚的鍵盤焦點 */
+.setup-color-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; } /* 以雙欄排列髮色與服裝顏色 */
+.setup-color { width: 100%; height: 38px; padding: 3px; border: 1px solid #d5e5e5; border-radius: 9px; background: #fff; cursor: pointer; } /* 設定方便觸控的原生顏色挑選器 */
+.setup-accessories { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 2px 0 20px; } /* 並排顯示安全帽與背包選項 */
+.setup-toggle { display: inline-flex; align-items: center; gap: 7px; color: #49666c; font-size: 13px; cursor: pointer; } /* 設定容易辨識的角色配件核取選項 */
+.setup-toggle input { accent-color: #3b8c83; } /* 以場景主色呈現配件核取方塊 */
+.setup-start { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: #3b8c83; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; } /* 強調開始漫遊的主要操作 */
+.setup-start:hover { transform: translateY(-1px); background: #327b74; } /* 提供開始按鈕的滑鼠懸停回饋 */
+.setup-start:focus-visible { outline: 2px solid #3c9b91; outline-offset: 3px; } /* 提供開始按鈕的鍵盤焦點提示 */
+@media (max-width: 420px) { .setup-card { padding: 22px 18px; } .setup-title { font-size: 20px; } } /* 在小螢幕縮小設定卡片內距 */
